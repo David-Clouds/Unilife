@@ -113,7 +113,7 @@ export function Profile() {
             <div className="flex flex-col md:flex-row items-center gap-4 text-white/90">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
-                <span className="text-sm">maria.gonzalez@uni.edu.pe</span>
+                <span className="text-sm">maria_gonzalez@usmp.pe</span>
               </div>
               <div className="flex items-center gap-2">
                 <GraduationCap className="w-4 h-4" />

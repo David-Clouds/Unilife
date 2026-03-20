@@ -1,5 +1,6 @@
-import { Home, CheckSquare, MapPin, Calendar, User, Award } from "lucide-react";
+import { Home, CheckSquare, MapPin, Calendar, User } from "lucide-react";
 import { Link, useLocation } from "react-router";
+import logoUSMP from "/logo.png";
 
 export function Sidebar() {
   const location = useLocation();
@@ -13,13 +14,17 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="hidden md:flex md:flex-col w-64 bg-white border-r border-gray-200 h-screen sticky top-0">
+    <aside className="hidden md:flex md:flex-col w-64 bg-white/95 backdrop-blur-sm border-r border-gray-200 h-screen sticky top-0">
       <div className="p-6 border-b border-gray-200">
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-gradient-to-br from-[#C8102E] to-[#8A0C20] rounded-xl flex items-center justify-center">
-            <Award className="w-6 h-6 text-white" />
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center p-1 border border-gray-200">
+            <img
+              src={logoUSMP}
+              alt="Logo USMP"
+              className="w-full h-full object-contain"
+            />
           </div>
-          <span className="font-bold text-xl text-gray-800">UniLife</span>
+          <span className="font-bold text-xl text-[#8A0C20]">UniLife</span>
         </div>
       </div>
 
@@ -34,8 +39,8 @@ export function Sidebar() {
                   to={item.path}
                   className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                     isActive
-                      ? "bg-[#C8102E] text-white"
-                      : "text-gray-600 hover:bg-gray-100"
+                      ? "bg-[#8A0C20] text-white"
+                      : "text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -48,7 +53,7 @@ export function Sidebar() {
       </nav>
 
       <div className="p-4 border-t border-gray-200">
-        <div className="bg-gradient-to-r from-[#C8102E] to-[#8A0C20] rounded-lg p-4 text-white">
+        <div className="bg-[#8A0C20] rounded-lg p-4 text-white">
           <p className="text-sm font-semibold">¡Sigue así!</p>
           <p className="text-xs mt-1 opacity-90">
             Has completado 12 tareas esta semana
