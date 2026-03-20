@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Mail, Lock } from "lucide-react";
+import { Mail, Lock, Facebook, Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
 import logoUSMP from "/logo.png";
+import backgroundUSMP from "figma:asset/2c0d81b69d9f860bf72594cda18d270194f04a82.png";
 
 export function Login() {
   const navigate = useNavigate();
@@ -16,8 +17,19 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#C8102E] to-[#8A0C20] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div 
+      className="min-h-screen flex flex-col items-center justify-center p-4 relative"
+      style={{
+        backgroundImage: `url(${backgroundUSMP})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay para oscurecer un poco el fondo */}
+      <div className="absolute inset-0 bg-black/30"></div>
+      
+      <div className="w-full max-w-md relative z-10">
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-24 h-24 bg-white rounded-3xl shadow-lg mb-4 p-2">
@@ -55,7 +67,7 @@ export function Login() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="tu@universidad.edu"
+                  placeholder="correo@usmp.pe"
                   className="w-full pl-11 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#C8102E] focus:border-transparent outline-none transition-all"
                   required
                 />
@@ -111,6 +123,62 @@ export function Login() {
           Al continuar, aceptas nuestros términos y condiciones
         </p>
       </div>
+
+      {/* Footer USMP */}
+      <footer className="relative z-10 mt-8 pb-6">
+        <div className="text-center">
+          <a
+            href="https://usmp.pe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white font-semibold text-lg hover:text-white/80 transition-colors inline-block mb-3"
+          >
+            usmp.pe
+          </a>
+          <div className="flex items-center justify-center gap-4">
+            <a
+              href="https://www.facebook.com/usmpoficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all hover:scale-110"
+            >
+              <Facebook className="w-5 h-5 text-white" />
+            </a>
+            <a
+              href="https://www.instagram.com/usmpoficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all hover:scale-110"
+            >
+              <Instagram className="w-5 h-5 text-white" />
+            </a>
+            <a
+              href="https://twitter.com/usmpoficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all hover:scale-110"
+            >
+              <Twitter className="w-5 h-5 text-white" />
+            </a>
+            <a
+              href="https://www.linkedin.com/school/usmpoficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all hover:scale-110"
+            >
+              <Linkedin className="w-5 h-5 text-white" />
+            </a>
+            <a
+              href="https://www.youtube.com/usmpoficial"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center transition-all hover:scale-110"
+            >
+              <Youtube className="w-5 h-5 text-white" />
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
